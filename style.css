@@ -1,0 +1,210 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    font-family: "Pixelify Sans", sans-serif;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Envelope Screen */
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    max-width: 90%;
+    padding: 20px;
+    color: #ff69b4;
+}
+
+#envelope {
+    width: 200px;
+    animation: pulse 1.5s infinite;
+    cursor: pointer;
+}
+
+#envelope-container p {
+    font-size: 2rem;
+    margin: 0;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+#extras {
+    max-width: 100%;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    background: rgba(255, 182, 193, 0.3);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    text-align: left;
+}
+
+#extras h3 {
+    margin: 0 0 15px 0;
+    color: #ff69b4;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+#extras ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    color: #ff69b4;
+}
+
+#extras li {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+/* Letter Screen */
+#letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.letter-window {
+    width: 90vw;
+    max-width: 800px;
+    aspect-ratio: 3/2;
+    padding: 20px 20px 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 12px;
+    gap: 15px;
+    padding-top: 180px;
+    transform: scale(1.2);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0;
+}
+
+p {
+    font-size: 40px;
+}
+
+/* Cat */
+.cat {
+    width: 250px;
+    margin: 10px 0;
+    transition: width 0.4s ease;
+}
+
+.letter-window.final .cat {
+    width: 180px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.no-wrapper {
+    position: relative;
+}
+
+.btn {
+    width: 120px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn,
+.no-btn {
+    width: 120px;
+    height: auto;
+    display: inline-block;
+}
+
+.yes-btn {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+
+.no-btn {
+    z-index: 1;
+    position: relative;
+    transition: transform 0.4s ease-out;
+    cursor: pointer;
+}
+
+.final-text {
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: center;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: rgba(255,240,240,0.5);
+    border-radius: 12px;
+    color: #333;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ------------------ RESPONSIVE STYLES ------------------ */
+
+@media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    p { font-size: 28px; }
+    #envelope { width: 140px; }
+    .cat { width: 180px; }
+    .btn { width: 80px; }
+    .final-text { font-size: 18px; padding: 8px 12px; }
+    .letter-window { padding-top: 120px; gap: 10px; }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 26px; }
+    p { font-size: 35px; }
+    #envelope { width: 160px; }
+    .cat { width: 220px; }
+    .btn { width: 100px; }
+    .final-text { font-size: 20px; padding: 8px 16px; }
+    .letter-window { padding-top: 150px; }
+}
+
+@media (max-height: 500px) {
+    body { align-items: flex-start; padding-top: 10px; }
+    .letter-window { padding-top: 100px; }
+}
